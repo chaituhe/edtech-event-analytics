@@ -1,0 +1,33 @@
+version: 2
+
+models:
+  - name: fct_retention_cohorts
+    description: >
+      Weekly cohort retention matrix. Each row = one signup cohort × one week offset.
+      Shows retained users and retention rate over 26 weeks.
+    columns:
+      - name: cohort_week
+        description: "Week of user signup (cohort identifier)"
+        tests:
+          - not_null
+      - name: weeks_since_signup
+        description: "Number of weeks after signup (0 = signup week)"
+        tests:
+          - not_null
+      - name: retention_rate
+        description: "Fraction of cohort active in this week (0.0 to 1.0)"
+
+  - name: dim_user_segments
+    description: >
+      User dimension enriched with engagement segments and school context.
+      Grain: one row per user.
+    columns:
+      - name: user_id
+        tests:
+          - unique
+          - not_null
+      - name: engagement_segment
+        description: "Behavioral segment: power_user, active, casual, dormant, churned, never_activated"
+        tests:
+          - accepted_values:
+              values: ['power_user', 'active', 'casual', 'dormant', 'churned', 'never_activated']

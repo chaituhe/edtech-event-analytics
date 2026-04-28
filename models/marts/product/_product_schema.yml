@@ -1,0 +1,33 @@
+version: 2
+
+models:
+  - name: fct_daily_engagement
+    description: >
+      Daily user engagement metrics. Incremental — only new event dates processed on re-run.
+      Grain: one row per user per day.
+    columns:
+      - name: event_date
+        description: "Calendar date"
+        tests:
+          - not_null
+      - name: user_id
+        tests:
+          - not_null
+      - name: total_events
+        description: "Count of all events for user on this day"
+        tests:
+          - not_null
+      - name: high_value_ratio
+        description: "Proportion of high-value events (completions, exports) to total events"
+
+  - name: fct_feature_adoption
+    description: >
+      Feature adoption per user — which features they've used and time-to-first-use from signup.
+      Grain: one row per user.
+    columns:
+      - name: user_id
+        tests:
+          - unique
+          - not_null
+      - name: features_adopted_count
+        description: "Number of distinct feature categories adopted (0-5)"
