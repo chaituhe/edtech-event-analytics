@@ -1,0 +1,16 @@
+school_id,school_name,district,state,tier,contracted_seats,onboarded_at
+SCH-001,Sunrise ISD,Sunrise District,CA,enterprise,500,2024-03-11
+SCH-002,Lakewood USD,Lakewood District,NY,enterprise,100,2024-01-27
+SCH-003,Pinecrest Schools,Pinecrest District,NC,enterprise,300,2024-04-18
+SCH-004,Riverbend ISD,Riverbend District,TX,enterprise,50,2024-02-25
+SCH-005,Maple Valley USD,Maple District,NY,smb,300,2024-01-07
+SCH-006,Hilltop Charter,Hilltop District,NC,enterprise,500,2024-06-15
+SCH-007,Coastal Academy,Coastal District,NC,mid_market,100,2024-04-24
+SCH-008,Prairie View ISD,Prairie District,AZ,mid_market,50,2024-02-10
+SCH-009,Summit Learning,Summit District,OH,mid_market,150,2024-02-09
+SCH-010,Oakridge USD,Oakridge District,NY,mid_market,50,2024-01-24
+SCH-011,Clearwater ISD,Clearwater District,OH,enterprise,150,2024-03-29
+SCH-012,Horizon Academy,Horizon District,AZ,mid_market,50,2024-04-27
+SCH-013,Greenfield USD,Greenfield District,NC,enterprise,200,2024-01-21
+SCH-014,Stonebridge ISD,Stonebridge District,NC,mid_market,500,2024-06-07
+SCH-015,Northwind Charter,Northwind District,GA,smb,100,2024-06-29
