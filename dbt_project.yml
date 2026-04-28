@@ -1,0 +1,65 @@
+name: 'edtech_event_analytics'
+version: '1.0.0'
+config-version: 2
+
+profile: 'edtech_event_analytics'
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+seeds:
+  edtech_event_analytics:
+    raw_events:
+      +column_types:
+        event_id: varchar(20)
+        user_id: varchar(20)
+        event_type: varchar(50)
+        event_timestamp: timestamp
+        platform: varchar(20)
+        session_id: varchar(20)
+        properties: varchar(1000)
+        received_at: timestamp
+    users:
+      +column_types:
+        user_id: varchar(20)
+        first_name: varchar(50)
+        last_name: varchar(50)
+        email: varchar(100)
+        role: varchar(30)
+        school_id: varchar(20)
+        plan_type: varchar(20)
+        signup_date: date
+        is_active: boolean
+    schools:
+      +column_types:
+        school_id: varchar(20)
+        school_name: varchar(100)
+        district: varchar(100)
+        state: varchar(5)
+        tier: varchar(20)
+        contracted_seats: integer
+        onboarded_at: date
+
+models:
+  edtech_event_analytics:
+    staging:
+      +schema: staging
+      +materialized: view
+    intermediate:
+      +schema: intermediate
+      +materialized: table
+    marts:
+      product:
+        +schema: product
+        +materialized: table
+      engagement:
+        +schema: engagement
+        +materialized: table
