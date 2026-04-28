@@ -1,0 +1,100 @@
+version: 2
+
+models:
+  - name: stg_events
+    description: "Deduplicated and parsed event stream from the Lilypad-style EdTech platform. One row per event."
+    columns:
+      - name: event_id
+        description: "Unique identifier for each event"
+        tests:
+          - unique
+          - not_null
+      - name: user_id
+        description: "Foreign key to stg_users"
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_users')
+              field: user_id
+      - name: event_type
+        description: "Normalized event type (e.g., page_view, lesson_open, login)"
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['page_view', 'lesson_open', 'lesson_complete', 'assessment_start',
+                       'assessment_complete', 'dashboard_view', 'resource_download', 'search',
+                       'login', 'logout', 'plan_create', 'plan_edit', 'plan_publish',
+                       'book_open', 'book_complete', 'music_play', 'report_view',
+                       'report_export', 'settings_change', 'help_click']
+      - name: event_timestamp
+        description: "When the event occurred (UTC)"
+        tests:
+          - not_null
+      - name: platform
+        description: "Client platform: web, tablet, or mobile"
+        tests:
+          - accepted_values:
+              values: ['web', 'tablet', 'mobile']
+      - name: session_id
+        description: "Session identifier from client instrumentation"
+      - name: lesson_id
+        description: "Parsed from properties JSON — present for lesson events"
+      - name: page
+        description: "Parsed from properties JSON — present for page_view events"
+      - name: assessment_id
+        description: "Parsed from properties JSON — present for assessment events"
+      - name: search_query
+        description: "Parsed from properties JSON — present for search events"
+      - name: ingestion_lag_seconds
+        description: "Seconds between event_timestamp and received_at"
+
+  - name: stg_users
+    description: "Cleaned user dimension with derived tenure segments. One row per user."
+    columns:
+      - name: user_id
+        description: "Unique identifier for each user"
+        tests:
+          - unique
+          - not_null
+      - name: email
+        description: "User email address (lowercase)"
+        tests:
+          - unique
+          - not_null
+      - name: role
+        description: "User role on the platform"
+        tests:
+          - accepted_values:
+              values: ['teacher', 'admin', 'curriculum_specialist']
+      - name: school_id
+        description: "Foreign key to stg_schools"
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_schools')
+              field: school_id
+      - name: plan_type
+        description: "Subscription plan tier"
+        tests:
+          - accepted_values:
+              values: ['basic', 'premium', 'enterprise']
+      - name: tenure_segment
+        description: "Derived lifecycle segment: new (<30d), ramping (30-90d), established (90-365d), veteran (>365d)"
+
+  - name: stg_schools
+    description: "Cleaned school dimension. One row per school."
+    columns:
+      - name: school_id
+        description: "Unique identifier for each school"
+        tests:
+          - unique
+          - not_null
+      - name: tier
+        description: "Account tier"
+        tests:
+          - accepted_values:
+              values: ['enterprise', 'mid_market', 'smb']
+      - name: contracted_seats
+        description: "Number of licensed user seats"
+        tests:
+          - not_null
