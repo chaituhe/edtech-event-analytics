@@ -1,0 +1,40 @@
+version: 2
+
+models:
+  - name: int_sessions
+    description: "Sessionized user activity with 30-minute inactivity window. One row per session."
+    columns:
+      - name: computed_session_id
+        description: "Derived session identifier (user_id + session sequence)"
+        tests:
+          - unique
+          - not_null
+      - name: user_id
+        tests:
+          - not_null
+      - name: session_duration_seconds
+        description: "Session length in seconds (0 for single-event sessions)"
+      - name: event_count
+        description: "Total events in session"
+        tests:
+          - not_null
+
+  - name: int_event_classification
+    description: "Events enriched with functional category, engagement tier, and time dimensions."
+    columns:
+      - name: event_id
+        tests:
+          - unique
+          - not_null
+      - name: event_category
+        description: "Functional grouping: content_consumption, assessment, planning, reporting, authentication, navigation, resource_access, administration"
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['content_consumption', 'assessment', 'planning', 'reporting',
+                       'authentication', 'navigation', 'resource_access', 'administration', 'other']
+      - name: engagement_tier
+        description: "Value tier: high_value (completions, exports), medium_value (starts, creates), low_value (views, navigation)"
+        tests:
+          - accepted_values:
+              values: ['high_value', 'medium_value', 'low_value']
